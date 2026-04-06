@@ -1,0 +1,37 @@
+@use 'variables' as *;
+
+.metric-card {
+  background: $bg-panel;
+  border: 0.5px solid $border-subtle;
+  border-radius: 12px;
+  padding: 1rem 1.25rem;
+}
+
+.metric-label {
+  font-size: 11px;
+  color: rgba(200, 210, 230, 0.35);
+  margin: 0 0 6px;
+  letter-spacing: 0.04em;
+}
+
+.metric-value {
+  font-size: 20px;
+  font-weight: 500;
+  color: $text-primary;
+  margin: 0 0 4px;
+}
+
+.metric-change {
+  font-size: 11px;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  margin: 0;
+
+  &.up   { color: #6ee7b7; }
+  &.down { color: #f87171; }
+}
+
+.trend-arrow {
+  font-size: 10px;
+}

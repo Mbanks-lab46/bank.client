@@ -1,0 +1,23 @@
+.page-root { 
+    display: flex; 
+    min-height: 100vh; 
+    background: #0a0d14; 
+    color: #e0e4f0; 
+}
+
+.main { flex: 1; 
+    padding: 2rem 2.25rem; 
+}
+
+h1 { 
+    font-family: "Playfair Display", 
+    serif; font-size: 22px; 
+    font-weight: 500; 
+    color: #f0f4ff; 
+    margin: 0 0 0.5rem; 
+}
+
+p  { 
+    font-size: 14px; 
+    color: rgba(200,210,230,0.4); 
+}

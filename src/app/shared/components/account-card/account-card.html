@@ -1,0 +1,17 @@
+<div class="account-card" [ngClass]="account().type">
+    <div class="card-chip">
+        <svg width="28" height="20" viewBox="0 0 28 20">
+            <rect width="28" height="20" rx="3" fill="rgba(255,255,255,0.12)"/>
+            <rect x="3" y="4" width="9" height="8" rx="1.5" fill="rgba(255,255,255,0.2)"/>
+            <line x1="3" y1="8" x2="12" y2="8" stroke="rgba(255,255,255,0.15)" stroke-width="1"/>
+        </svg>
+    </div>
+
+    <p class="card-type">{{ account().nickname }}</p>
+    <p class="card-balance">{{ account().balance | currency}}</p>
+
+    <div class="card-meta">
+        <span class="card-number">••• {{ account().maskedNumber }}</span>
+        <span class="card-badge" [ngClass]="badgeClass">{{ badgeLabel }}</span>
+    </div>
+</div>

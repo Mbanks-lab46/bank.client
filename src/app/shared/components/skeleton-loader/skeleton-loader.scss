@@ -1,0 +1,227 @@
+@use 'variables' as *;
+
+// ─── Shimmer animation ────────────────────────────────────────────────────────
+@keyframes shimmer {
+  0%   { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
+}
+
+.skel {
+  background: linear-gradient(
+    90deg,
+    rgba(255, 255, 255, 0.04) 0%,
+    rgba(255, 255, 255, 0.09) 50%,
+    rgba(255, 255, 255, 0.04) 100%
+  );
+  background-size: 200% 100%;
+  animation: shimmer 1.6s ease-in-out infinite;
+  border-radius: 8px;
+}
+
+// ─── Root layout ──────────────────────────────────────────────────────────────
+.dash-root {
+  display: flex;
+  min-height: 100vh;
+  background: $bg-root;
+}
+
+// ─── Sidebar ──────────────────────────────────────────────────────────────────
+.sidebar-skel {
+  width: 220px;
+  flex-shrink: 0;
+  background: $bg-sidebar;
+  border-right: 0.5px solid $border-subtle;
+  padding: 1.75rem 1.25rem;
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+}
+
+.brand-skel {
+  height: 32px;
+  width: 140px;
+  border-radius: 8px;
+}
+
+.nav-group {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.nav-label-skel {
+  height: 10px;
+  width: 60px;
+  border-radius: 4px;
+  margin-bottom: 4px;
+}
+
+.nav-item-skel {
+  height: 34px;
+  border-radius: 8px;
+
+  &.short { width: 75%; }
+}
+
+// ─── Main ─────────────────────────────────────────────────────────────────────
+.main-skel {
+  flex: 1;
+  padding: 2rem 2.25rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  min-width: 0;
+}
+
+// ─── Top bar ──────────────────────────────────────────────────────────────────
+.top-bar-skel {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.heading-skel {
+  height: 24px;
+  width: 240px;
+  border-radius: 6px;
+  margin-bottom: 8px;
+}
+
+.subheading-skel {
+  height: 14px;
+  width: 180px;
+  border-radius: 4px;
+}
+
+.icon-group {
+  display: flex;
+  gap: 10px;
+}
+
+.icon-skel {
+  width: 36px;
+  height: 36px;
+  border-radius: 8px;
+}
+
+// ─── Account cards ────────────────────────────────────────────────────────────
+.cards-row {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 14px;
+}
+
+.card-skel {
+  height: 148px;
+  border-radius: 14px;
+}
+
+// ─── Metrics ──────────────────────────────────────────────────────────────────
+.metrics-row {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+}
+
+.metric-skel {
+  height: 88px;
+  border-radius: 12px;
+}
+
+// ─── Lower grid ───────────────────────────────────────────────────────────────
+.lower-grid {
+  display: grid;
+  grid-template-columns: 1fr 340px;
+  gap: 14px;
+  align-items: start;
+}
+
+.panel-skel {
+  border-radius: 14px;
+  padding: 1.5rem;
+  // override shimmer bg with a flat base so inner skels read against it
+  background: $bg-panel;
+  animation: none;
+  border: 0.5px solid $border-subtle;
+
+  &.short-panel {
+    height: 160px;
+  }
+}
+
+.panel-title-skel {
+  height: 16px;
+  width: 160px;
+  border-radius: 4px;
+  margin-bottom: 1.25rem;
+}
+
+// ─── Transaction rows ─────────────────────────────────────────────────────────
+.tx-rows {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.tx-row-skel {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 4px 0;
+}
+
+.tx-icon-skel {
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  flex-shrink: 0;
+}
+
+.tx-text {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.tx-name-skel {
+  height: 13px;
+  width: 55%;
+  border-radius: 4px;
+}
+
+.tx-sub-skel {
+  height: 11px;
+  width: 35%;
+  border-radius: 4px;
+}
+
+.tx-amount-skel {
+  height: 13px;
+  width: 64px;
+  border-radius: 4px;
+  flex-shrink: 0;
+}
+
+// ─── Side column ──────────────────────────────────────────────────────────────
+.side-col {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+// ─── Responsive ───────────────────────────────────────────────────────────────
+@media (max-width: 1200px) {
+  .metrics-row { grid-template-columns: repeat(2, 1fr); }
+}
+
+@media (max-width: 1024px) {
+  .cards-row   { grid-template-columns: repeat(2, 1fr); }
+  .lower-grid  { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 768px) {
+  .sidebar-skel { display: none; }
+  .cards-row    { grid-template-columns: 1fr; }
+  .metrics-row  { grid-template-columns: repeat(2, 1fr); }
+}

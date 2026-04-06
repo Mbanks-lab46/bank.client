@@ -1,0 +1,84 @@
+<div class="dash-root">
+
+    <!-- Sidebar skeleton -->
+    <div class="sidebar-skel">
+        <div class="skel brand-skel"></div>
+
+        <div class="nav-group">
+            <div class="skel nav-label-skel"></div>
+            @for (i of [1,2,3]; track i) {
+            <div class="skel nav-item-skel" [class.short]="i === 2"></div>
+            }
+        </div>
+
+        <div class="nav-group">
+            <div class="skel nav-label-skel"></div>
+            @for (i of [1,2,3]; track i) {
+            <div class="skel nav-item-skel" [class.short]="i !== 2"></div>
+            }
+        </div>
+    </div>
+
+    <!-- Main content skeleton -->
+    <div class="main-skel">
+
+        <!-- Top bar -->
+        <div class="top-bar-skel">
+            <div>
+                <div class="skel heading-skel"></div>
+                <div class="skel subheading-skel"></div>
+            </div>
+            <div class="icon-group">
+                @for (i of [1,2]; track i) {
+                <div class="skel icon-skel"></div>
+                }
+            </div>
+        </div>
+
+        <!-- Account cards -->
+        <div class="cards-row">
+            @for (i of [1,2,3]; track i) {
+            <div class="skel card-skel"></div>
+            }
+        </div>
+
+        <!-- Metric tiles -->
+        <div class="metrics-row">
+            @for (i of [1,2,3,4]; track i) {
+            <div class="skel metric-skel"></div>
+            }
+        </div>
+
+        <!-- Lower grid -->
+        <div class="lower-grid">
+
+            <!-- Transactions panel -->
+            <div class="skel panel-skel">
+                <div class="skel panel-title-skel"></div>
+
+                <div class="tx-rows">
+                    @for (i of [1,2,3,4,5,6]; track i) {
+                    <div class="tx-row-skel">
+                        <div class="skel tx-icon-skel"></div>
+
+                        <div class="tx-text">
+                            <div class="skel tx-name-skel"></div>
+                            <div class="skel tx-sub-skel"></div>
+                        </div>
+
+                        <div class="skel tx-amount-skel"></div>
+                    </div>
+                    }
+                </div>
+            </div>
+
+            <!-- Side column -->
+            <div class="side-col">
+                @for (i of [1,2]; track i) {
+                <div class="skel panel-skel short-panel"></div>
+                }
+            </div>
+
+        </div>
+    </div>
+</div>
