@@ -1,0 +1,601 @@
+@use 'variables' as *;
+
+// ─── Root ────────────────────────────────────────────────────────────────────
+.dash-root {
+  font-family: $font-body;
+  background: $bg-root;
+  color: #e0e4f0;
+  display: flex;
+  min-height: 100vh;
+  font-size: 14px;
+}
+
+// ─── Sidebar ─────────────────────────────────────────────────────────────────
+.sidebar {
+  width: 220px;
+  background: $bg-sidebar;
+  border-right: 0.5px solid $border-subtle;
+  display: flex;
+  flex-direction: column;
+  padding: 1.75rem 1.25rem;
+  flex-shrink: 0;
+  position: sticky;
+  top: 0;
+  height: 100vh;
+}
+
+// ─── Brand ───────────────────────────────────────────────────────────────────
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 2.5rem;
+
+  &-icon {
+    width: 32px;
+    height: 32px;
+    background: $accent-blue;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+
+    svg {
+      width: 18px;
+      height: 18px;
+      fill: white;
+    }
+  }
+
+  &-name {
+    font-family: $font-display;
+    font-size: 17px;
+    font-weight: 600;
+    color: $text-primary;
+  }
+}
+
+// ─── Navigation ──────────────────────────────────────────────────────────────
+.nav-section {
+  margin-bottom: 2rem;
+}
+
+.nav-label {
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: rgba(200, 210, 230, 0.3);
+  margin-bottom: 0.5rem;
+  padding-left: 0.5rem;
+}
+
+.nav-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 9px 10px;
+  border-radius: 8px;
+  color: $nav-inactive;
+  cursor: pointer;
+  margin-bottom: 2px;
+  font-size: 13.5px;
+  transition: background 0.15s, color 0.15s;
+  text-decoration: none;
+
+  svg {
+    width: 15px;
+    height: 15px;
+    flex-shrink: 0;
+    stroke: currentColor;
+    fill: none;
+    stroke-width: 1.5;
+  }
+
+  &:hover {
+    background: rgba(255, 255, 255, 0.04);
+    color: rgba(200, 210, 230, 0.85);
+  }
+
+  &.active {
+    background: $accent-blue-dim;
+    color: #93b5f8;
+  }
+}
+
+// ─── Sidebar Footer ──────────────────────────────────────────────────────────
+.sidebar-footer {
+  margin-top: auto;
+  padding-top: 1.5rem;
+  border-top: 0.5px solid $border-subtle;
+}
+
+.user-chip {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.avatar {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: rgba(37, 99, 235, 0.25);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 12px;
+  font-weight: 500;
+  color: #93b5f8;
+  flex-shrink: 0;
+}
+
+.user-info {
+  p {
+    font-size: 13px;
+    color: $text-secondary;
+    font-weight: 500;
+    margin: 0;
+  }
+
+  span {
+    font-size: 11px;
+    color: rgba(200, 210, 230, 0.35);
+  }
+}
+
+// ─── Main Content ────────────────────────────────────────────────────────────
+.main {
+  flex: 1;
+  overflow-y: auto;
+  padding: 2rem 2.25rem;
+  min-width: 0;
+}
+
+// ─── Top Bar ─────────────────────────────────────────────────────────────────
+.top-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 2rem;
+
+  h1 {
+    font-family: $font-display;
+    font-size: 22px;
+    font-weight: 500;
+    color: $text-primary;
+    margin: 0;
+  }
+
+  p {
+    font-size: 13px;
+    color: $text-muted;
+    margin-top: 2px;
+  }
+}
+
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.icon-btn {
+  width: 36px;
+  height: 36px;
+  border-radius: 8px;
+  border: 0.5px solid $border-default;
+  background: transparent;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  color: rgba(200, 210, 230, 0.5);
+  transition: background 0.15s, border-color 0.15s;
+  position: relative;
+
+  svg {
+    width: 15px;
+    height: 15px;
+    stroke: currentColor;
+    fill: none;
+    stroke-width: 1.5;
+  }
+
+  &:hover {
+    background: rgba(255, 255, 255, 0.04);
+    border-color: rgba(255, 255, 255, 0.16);
+  }
+
+  &.notif-dot::after {
+    content: '';
+    position: absolute;
+    top: 7px;
+    right: 7px;
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: $accent-blue;
+    border: 1.5px solid $bg-root;
+  }
+}
+
+// ─── Account Cards ───────────────────────────────────────────────────────────
+.accounts-row {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 14px;
+  margin-bottom: 2rem;
+}
+
+.account-card {
+  border-radius: 14px;
+  padding: 1.25rem 1.5rem;
+  position: relative;
+  overflow: hidden;
+  cursor: pointer;
+  transition: transform 0.15s;
+
+  &:hover {
+    transform: translateY(-2px);
+  }
+
+  &.checking {
+    background: linear-gradient(135deg, #1a2a4a 0%, #0f1a35 100%);
+    border: 0.5px solid rgba(37, 99, 235, 0.25);
+  }
+
+  &.savings {
+    background: linear-gradient(135deg, #0f2920 0%, #091a13 100%);
+    border: 0.5px solid rgba(16, 110, 64, 0.3);
+  }
+
+  &.credit {
+    background: linear-gradient(135deg, #2a1a10 0%, #1a0f08 100%);
+    border: 0.5px solid rgba(185, 90, 20, 0.3);
+  }
+}
+
+.card-chip {
+  width: 28px;
+  height: 20px;
+  margin-bottom: 1.25rem;
+}
+
+.card-type {
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: rgba(200, 210, 230, 0.4);
+  margin-bottom: 0.25rem;
+}
+
+.card-balance {
+  font-family: $font-display;
+  font-size: 26px;
+  font-weight: 500;
+  color: $text-primary;
+  margin-bottom: 1rem;
+  letter-spacing: -0.01em;
+}
+
+.card-meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+}
+
+.card-number {
+  font-size: 12px;
+  color: rgba(200, 210, 230, 0.3);
+  letter-spacing: 0.04em;
+}
+
+.card-badge {
+  font-size: 10px;
+  padding: 3px 8px;
+  border-radius: 20px;
+  font-weight: 500;
+
+  &.badge-blue   { background: rgba(37, 99, 235, 0.2);   color: #93b5f8; }
+  &.badge-green  { background: rgba(16, 110, 64, 0.25);  color: #6ee7b7; }
+  &.badge-amber  { background: rgba(185, 90, 20, 0.25);  color: #fbbf24; }
+}
+
+// ─── Metrics Row ─────────────────────────────────────────────────────────────
+.metrics-row {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+  margin-bottom: 2rem;
+}
+
+.metric-card {
+  background: $bg-panel;
+  border: 0.5px solid $border-subtle;
+  border-radius: 12px;
+  padding: 1rem 1.25rem;
+}
+
+.metric-label {
+  font-size: 11px;
+  color: rgba(200, 210, 230, 0.35);
+  margin-bottom: 6px;
+  letter-spacing: 0.04em;
+}
+
+.metric-value {
+  font-size: 20px;
+  font-weight: 500;
+  color: $text-primary;
+  margin-bottom: 4px;
+}
+
+.metric-change {
+  font-size: 11px;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+
+  &.up   { color: #6ee7b7; }
+  &.down { color: #f87171; }
+}
+
+// ─── Lower Grid ──────────────────────────────────────────────────────────────
+.lower-grid {
+  display: grid;
+  grid-template-columns: 1fr 340px;
+  gap: 14px;
+}
+
+.side-column {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+// ─── Panel ───────────────────────────────────────────────────────────────────
+.panel {
+  background: $bg-panel;
+  border: 0.5px solid $border-subtle;
+  border-radius: 14px;
+  padding: 1.5rem;
+}
+
+.panel-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1.25rem;
+
+  h3 {
+    font-size: 14px;
+    font-weight: 500;
+    color: $text-secondary;
+    margin: 0;
+  }
+
+  a {
+    font-size: 12px;
+    color: $accent-blue;
+    cursor: pointer;
+    text-decoration: none;
+
+    &:hover {
+      text-decoration: underline;
+    }
+  }
+}
+
+// ─── Transaction List ────────────────────────────────────────────────────────
+.tx-list {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.tx-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 8px;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background 0.12s;
+
+  &:hover {
+    background: rgba(255, 255, 255, 0.03);
+  }
+}
+
+.tx-icon {
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 15px;
+  flex-shrink: 0;
+}
+
+.tx-details {
+  flex: 1;
+  min-width: 0;
+}
+
+.tx-name {
+  font-size: 13px;
+  color: $text-secondary;
+  font-weight: 500;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.tx-sub {
+  font-size: 11px;
+  color: rgba(200, 210, 230, 0.35);
+  margin-top: 1px;
+}
+
+.tx-amount {
+  font-size: 13px;
+  font-weight: 500;
+  text-align: right;
+  flex-shrink: 0;
+
+  &.credit-amount { color: #6ee7b7; }
+  &.debit-amount  { color: $text-secondary; }
+}
+
+// ─── Quick Actions ───────────────────────────────────────────────────────────
+.actions-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.action-btn {
+  background: rgba(255, 255, 255, 0.03);
+  border: 0.5px solid rgba(255, 255, 255, 0.08);
+  border-radius: 10px;
+  padding: 14px 12px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  transition: background 0.15s, border-color 0.15s;
+
+  &:hover {
+    background: rgba(37, 99, 235, 0.1);
+    border-color: rgba(37, 99, 235, 0.3);
+  }
+}
+
+.action-icon {
+  width: 32px;
+  height: 32px;
+  background: $accent-blue-dim;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+
+  svg {
+    width: 15px;
+    height: 15px;
+    stroke: #93b5f8;
+    fill: none;
+    stroke-width: 1.5;
+  }
+}
+
+.action-label {
+  font-size: 12.5px;
+  color: rgba(200, 210, 230, 0.7);
+  font-weight: 500;
+}
+
+// ─── Spend Chart ─────────────────────────────────────────────────────────────
+.chart-area {
+  height: 60px;
+  display: flex;
+  align-items: flex-end;
+  gap: 4px;
+  margin-top: 0.5rem;
+}
+
+.bar {
+  flex: 1;
+  border-radius: 3px 3px 0 0;
+  background: rgba(37, 99, 235, 0.25);
+  transition: background 0.2s;
+  cursor: pointer;
+
+  &:hover {
+    background: rgba(37, 99, 235, 0.55);
+  }
+
+  &.active {
+    background: $accent-blue;
+  }
+}
+
+.chart-labels {
+  display: flex;
+  gap: 4px;
+  margin-top: 6px;
+
+  span {
+    flex: 1;
+    text-align: center;
+    font-size: 10px;
+    color: rgba(200, 210, 230, 0.25);
+  }
+}
+
+// ─── Skeleton Loader ─────────────────────────────────────────────────────────
+.skeleton {
+  background: linear-gradient(
+    90deg,
+    rgba(255, 255, 255, 0.04) 0%,
+    rgba(255, 255, 255, 0.08) 50%,
+    rgba(255, 255, 255, 0.04) 100%
+  );
+  background-size: 200% 100%;
+  animation: shimmer 1.6s infinite;
+  border-radius: 8px;
+}
+
+@keyframes shimmer {
+  0%   { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
+}
+
+// ─── Responsive ──────────────────────────────────────────────────────────────
+@media (max-width: 1200px) {
+  .metrics-row {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 1024px) {
+  .accounts-row {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .lower-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .side-column {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (max-width: 768px) {
+  .sidebar {
+    display: none;
+  }
+
+  .main {
+    padding: 1.25rem;
+  }
+
+  .accounts-row {
+    grid-template-columns: 1fr;
+  }
+
+  .metrics-row {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .side-column {
+    grid-template-columns: 1fr;
+  }
+}

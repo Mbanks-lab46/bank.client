@@ -1,0 +1,29 @@
+<div class="tx-list">
+    @for (tx of transactions(); track tx.id) {
+        <div class="tx-row" (click)="goToDetail(tx.id)">
+            <div class="tx-icon" [style.background]="colorFor(tx)">
+                {{ iconFor(tx) }}
+            </div>
+
+            <div class="tx-details">
+                <p class="tx-name">{{ tx.merchant || tx.description}}</p>
+                <p class="tx-sub">
+                    {{ formateDate(tx.date) }}
+                    @if (tx.pending) {
+                        <span class="pending-badge">Pending</span>
+                    }
+                </p>
+            </div>
+
+            <p class="tx-amount" [class.credit-amount]="tx.type === 'credit'" [class.debit-amount]="tx.type === 'debit'">
+                {{ tx.type === 'credit' ? '+' : '-'}}{{ tx.amount | currency}}
+            </p>
+        </div>
+    }
+    @if (transactions().length === 0) {
+        <p class="empty-state">
+            No transaction to display.
+        </p>
+    }
+    
+</div>

@@ -1,0 +1,390 @@
+@use 'sass:color';
+@use 'variables' as *;
+
+// ─── Root Layout ─────────────────────────────────────────────────────────────
+.bank-root {
+  font-family: $font-body;
+  min-height: 100vh;
+  display: flex;
+  background: $bg-root;
+  color: #e8eaf0;
+}
+
+// ─── Left Panel ──────────────────────────────────────────────────────────────
+.left-panel {
+  flex: 1;
+  background: linear-gradient(160deg, $bg-left 0%, $bg-root 60%, #0d1a2e 100%);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 3rem;
+  position: relative;
+  overflow: hidden;
+  border-right: 0.5px solid $border-subtle;
+
+  .grid-lines {
+    position: absolute;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(99, 179, 237, 0.04) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(99, 179, 237, 0.04) 1px, transparent 1px);
+    background-size: 48px 48px;
+    pointer-events: none;
+  }
+
+  .accent-orb {
+    position: absolute;
+    width: 320px;
+    height: 320px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(56, 130, 220, 0.12) 0%, transparent 70%);
+    bottom: -80px;
+    left: -60px;
+    pointer-events: none;
+  }
+}
+
+// ─── Brand ───────────────────────────────────────────────────────────────────
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  position: relative;
+  z-index: 1;
+
+  &-icon {
+    width: 40px;
+    height: 40px;
+    background: $accent-blue;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    svg {
+      width: 22px;
+      height: 22px;
+      fill: white;
+    }
+  }
+
+  &-name {
+    font-family: $font-display;
+    font-size: 20px;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+    color: $text-primary;
+  }
+}
+
+// ─── Hero Copy ───────────────────────────────────────────────────────────────
+.hero-copy {
+  position: relative;
+  z-index: 1;
+
+  h1 {
+    font-family: $font-display;
+    font-size: 38px;
+    font-weight: 500;
+    line-height: 1.25;
+    color: $text-primary;
+    margin: 0 0 1rem;
+    letter-spacing: -0.01em;
+  }
+
+  p {
+    font-size: 15px;
+    color: $text-secondary;
+    line-height: 1.7;
+    max-width: 320px;
+    margin: 0;
+  }
+}
+
+// ─── Trust Badges ────────────────────────────────────────────────────────────
+.trust-badges {
+  display: flex;
+  gap: 1.5rem;
+  position: relative;
+  z-index: 1;
+}
+
+.badge {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+  color: rgba(200, 210, 230, 0.5);
+
+  .dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: $accent-blue;
+    flex-shrink: 0;
+  }
+}
+
+// ─── Right Panel ─────────────────────────────────────────────────────────────
+.right-panel {
+  width: 460px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 3rem 3.5rem;
+  background: $bg-panel;
+}
+
+// ─── Login Header ────────────────────────────────────────────────────────────
+.login-header {
+  margin-bottom: 2.5rem;
+
+  h2 {
+    font-family: $font-display;
+    font-size: 26px;
+    font-weight: 500;
+    color: $text-primary;
+    margin: 0 0 0.5rem;
+  }
+
+  p {
+    font-size: 14px;
+    color: $text-muted;
+    margin: 0;
+  }
+}
+
+// ─── Security Strip ──────────────────────────────────────────────────────────
+.security-strip {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin-bottom: 1.5rem;
+  padding: 10px;
+  border: 0.5px solid rgba(37, 99, 235, 0.2);
+  border-radius: 8px;
+  background: rgba(37, 99, 235, 0.05);
+
+  svg {
+    stroke: rgba(147, 185, 248, 0.8);
+    flex-shrink: 0;
+  }
+
+  span {
+    font-size: 12px;
+    color: rgba(147, 185, 248, 0.7);
+  }
+}
+
+// ─── Form ────────────────────────────────────────────────────────────────────
+.form-group {
+  margin-bottom: 1.25rem;
+
+  label {
+    display: block;
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: rgba(200, 210, 230, 0.45);
+    margin-bottom: 8px;
+  }
+
+  input {
+    width: 100%;
+    background: $input-bg;
+    border: 0.5px solid $border-default;
+    border-radius: 10px;
+    padding: 14px 16px;
+    font-size: 15px;
+    color: #e8eaf0;
+    font-family: $font-body;
+    box-sizing: border-box;
+    outline: none;
+    transition: border-color 0.2s, background 0.2s;
+
+    &::placeholder {
+      color: $text-hint;
+    }
+
+    &:focus {
+      border-color: $input-focus-border;
+      background: $input-focus-bg;
+    }
+
+    &.input-error {
+      border-color: rgba(239, 68, 68, 0.5);
+      background: rgba(239, 68, 68, 0.04);
+    }
+  }
+}
+
+.error-msg {
+  display: block;
+  margin-top: 6px;
+  font-size: 12px;
+  color: #f87171;
+}
+
+.error-banner {
+  background: rgba(239, 68, 68, 0.08);
+  border: 0.5px solid rgba(239, 68, 68, 0.25);
+  border-radius: 8px;
+  padding: 10px 14px;
+  font-size: 13px;
+  color: #f87171;
+  margin-bottom: 1.25rem;
+}
+
+// ─── Form Row (remember + forgot) ────────────────────────────────────────────
+.form-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1.75rem;
+}
+
+.remember-me {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  color: $text-muted;
+  cursor: pointer;
+  user-select: none;
+
+  input[type='checkbox'] {
+    width: 16px;
+    height: 16px;
+    accent-color: $accent-blue;
+    cursor: pointer;
+  }
+}
+
+.forgot {
+  font-size: 13px;
+  color: $accent-blue;
+  cursor: pointer;
+  text-decoration: none;
+  transition: color 0.15s;
+
+  &:hover {
+    color: lighten($accent-blue, 15%);
+  }
+}
+
+// ─── Buttons ─────────────────────────────────────────────────────────────────
+.btn-primary {
+  width: 100%;
+  background: $accent-blue;
+  border: none;
+  border-radius: 10px;
+  padding: 15px;
+  font-size: 15px;
+  font-weight: 500;
+  color: white;
+  font-family: $font-body;
+  cursor: pointer;
+  letter-spacing: 0.01em;
+  transition: background 0.2s, transform 0.1s;
+  margin-bottom: 1.25rem;
+
+  &:hover:not(:disabled) {
+    background: $accent-blue-hover;
+    transform: translateY(-1px);
+  }
+
+  &:active:not(:disabled) {
+    transform: scale(0.99);
+  }
+
+  &:disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+  }
+}
+
+.btn-secondary {
+  width: 100%;
+  background: transparent;
+  border: 0.5px solid $border-default;
+  border-radius: 10px;
+  padding: 14px;
+  font-size: 14px;
+  color: rgba(200, 210, 230, 0.7);
+  font-family: $font-body;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  transition: border-color 0.2s, background 0.2s;
+  margin-bottom: 2rem;
+
+  &:hover {
+    border-color: rgba(255, 255, 255, 0.2);
+    background: rgba(255, 255, 255, 0.03);
+  }
+
+  svg {
+    stroke: currentColor;
+    flex-shrink: 0;
+  }
+}
+
+// ─── Divider ─────────────────────────────────────────────────────────────────
+.divider {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 1.25rem;
+
+  &-line {
+    flex: 1;
+    height: 0.5px;
+    background: $border-subtle;
+  }
+
+  span {
+    font-size: 12px;
+    color: rgba(200, 210, 230, 0.3);
+  }
+}
+
+// ─── Footer ──────────────────────────────────────────────────────────────────
+.footer-note {
+  font-size: 12px;
+  color: rgba(200, 210, 230, 0.3);
+  text-align: center;
+  line-height: 1.6;
+
+  a {
+    color: rgba(200, 210, 230, 0.5);
+    text-decoration: none;
+    cursor: pointer;
+    transition: color 0.15s;
+
+    &:hover {
+      color: rgba(200, 210, 230, 0.8);
+    }
+  }
+}
+
+// ─── Responsive ──────────────────────────────────────────────────────────────
+@media (max-width: 860px) {
+  .left-panel {
+    display: none;
+  }
+
+  .right-panel {
+    width: 100%;
+    padding: 2.5rem 2rem;
+  }
+}
+
+@media (max-width: 420px) {
+  .right-panel {
+    padding: 2rem 1.25rem;
+  }
+}

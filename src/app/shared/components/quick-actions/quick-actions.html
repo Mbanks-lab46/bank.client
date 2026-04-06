@@ -1,0 +1,15 @@
+<div class="panel">
+    <div class="panel-header">
+        <h3>Quick Actions</h3>
+    </div>
+    <div class="actions-grid">
+        @for (action of actions; track $index) {
+            <button class="action-btn" (click)="navigate(action.route)">
+                <div class="action-icon">
+                    <app-icon [name]="action.icon"></app-icon>
+                </div>
+                <span class="action-label">{{ action.label }}</span>
+            </button>
+        }
+    </div>
+</div>

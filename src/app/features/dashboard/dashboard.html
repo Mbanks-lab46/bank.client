@@ -1,0 +1,54 @@
+<div class="dash-root">
+    <app-sidebar></app-sidebar>
+    @if (!isLoading) {
+        <main class="main">
+            <div class="top-bar">
+                <div>
+                    <h1>{{ greeting}}, Name</h1>
+                    <p>{{ today }} — financial overview</p>
+                </div>
+                <div class="header-actions">
+                    <button class="icon-btn notif-dot" aria-label="Notifications">
+                        <app-icon name="bell"></app-icon>
+                    </button>
+                    <button class="icon-btn" aria-label="Search">
+                        <app-icon name="search"></app-icon>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Account Cards -->
+            <div class="accounts-row">
+                @for (account of accounts; track account.id) {
+                    <app-account-card [account]="account"></app-account-card>
+                }
+            </div>
+
+              <!-- Metric Tiles -->
+            <div class="metrics-row">
+                <app-metric-card label="Monthly Income"   [value]="metrics.monthlyIncome   | currency" trend="+4.2%" up></app-metric-card>
+                <app-metric-card label="Monthly Spending" [value]="metrics.monthlySpending | currency" trend="+11%"  down></app-metric-card>
+                <app-metric-card label="Net Worth"        [value]="metrics.netWorth        | currency" trend="+2.1%" up></app-metric-card>
+                <app-metric-card label="Credit Score"     [value]="metrics.creditScore"               trend="+8 pts" up></app-metric-card>
+            </div>
+
+            <div class="lower-grid">
+                <div class="panel">
+                    <div class="panel-header">
+                        <h3>Recent Transactions</h3>
+                        <a routerLink="/transactions">View All</a>
+                    </div>
+                    <app-transaction-list [transactions]="recentTransactions"></app-transaction-list>
+                </div>
+
+                <div class="side-columuns">
+                    <app-quick-actions></app-quick-actions>
+                     <app-spend-chart [transactions]="recentTransactions"></app-spend-chart>
+                </div>
+            </div>
+        </main>
+    }@else {
+        <app-skeleton-loader></app-skeleton-loader>
+    }
+
+</div>

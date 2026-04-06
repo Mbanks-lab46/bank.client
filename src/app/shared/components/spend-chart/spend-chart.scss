@@ -1,0 +1,56 @@
+@use 'variables' as *;
+
+.panel {
+  background: $bg-panel;
+  border: 0.5px solid $border-subtle;
+  border-radius: 14px;
+  padding: 1.5rem;
+}
+
+.panel-header {
+  margin-bottom: 1rem;
+
+  h3 {
+    font-size: 14px;
+    font-weight: 500;
+    color: $text-secondary;
+    margin: 0;
+  }
+}
+
+.chart-area {
+  height: 64px;
+  display: flex;
+  align-items: flex-end;
+  gap: 5px;
+}
+
+.bar {
+  flex: 1;
+  border-radius: 3px 3px 0 0;
+  background: rgba(37, 99, 235, 0.2);
+  transition: background 0.2s, height 0.4s ease;
+  cursor: pointer;
+  min-height: 4%;
+
+  &:hover { background: rgba(37, 99, 235, 0.45); }
+  &.active { background: $accent-blue; }
+}
+
+.chart-labels {
+  display: flex;
+  gap: 5px;
+  margin-top: 8px;
+
+  span {
+    flex: 1;
+    text-align: center;
+    font-size: 10px;
+    color: rgba(200, 210, 230, 0.25);
+
+    &.today {
+      color: #93b5f8;
+      font-weight: 500;
+    }
+  }
+}

@@ -1,0 +1,23 @@
+<div class="panel">
+    <div class="panel-header">
+        <h3>Spending — Last 7 days</h3>
+    </div>
+    
+    <div class="chart-area">
+        @for (bar of bars; track $index) {
+            <div class="bar" [class.active]="bar.isToday" 
+                [style.height.%]="bar.height || 4"
+                [title]="formatAmount(bar.amount)"
+            >
+            </div>
+        }
+    </div>
+
+    <div class="chart-labels">
+        @for (bar of bars; track $index) {
+            <span [class.today]="bar.isToday"> 
+                {{ bar.label }}
+            </span>
+        }
+    </div>
+</div>
